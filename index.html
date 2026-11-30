@@ -354,9 +354,61 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;}
 
     <!-- Branding -->
     <div style="text-align:center">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
         <div style="filter:drop-shadow(0 2px 8px rgba(0,0,0,0.5))"><svg width="32" height="32" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="4" r="2.5" fill="white"/><circle cx="10" cy="12" r="2.5" fill="white" opacity="0.85"/><circle cx="26" cy="12" r="2.5" fill="white" opacity="0.85"/><circle cx="4" cy="20" r="2.5" fill="white" opacity="0.65"/><circle cx="18" cy="20" r="2.5" fill="white" opacity="0.95"/><circle cx="32" cy="20" r="2.5" fill="white" opacity="0.65"/><circle cx="10" cy="28" r="2.5" fill="white" opacity="0.55"/><circle cx="26" cy="28" r="2.5" fill="white" opacity="0.55"/><line x1="18" y1="6.5" x2="11" y2="10" stroke="white" stroke-width="1" opacity="0.4"/><line x1="18" y1="6.5" x2="25" y2="10" stroke="white" stroke-width="1" opacity="0.4"/><line x1="10" y1="14.5" x2="17" y2="18" stroke="white" stroke-width="1" opacity="0.45"/><line x1="26" y1="14.5" x2="19" y2="18" stroke="white" stroke-width="1" opacity="0.45"/><line x1="18" y1="22.5" x2="11" y2="25.5" stroke="white" stroke-width="1" opacity="0.4"/><line x1="18" y1="22.5" x2="25" y2="25.5" stroke="white" stroke-width="1" opacity="0.4"/><line x1="11" y1="12" x2="25" y2="12" stroke="white" stroke-width="0.7" opacity="0.2"/><line x1="5" y1="20" x2="31" y2="20" stroke="white" stroke-width="0.7" opacity="0.18"/></svg></div>
-        <div style="font-size:36px;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.6)">ARUNIKA</div>
+        <svg id="arunika-wordmark" role="img" aria-label="ARUNIKA" viewBox="-2 -6 337 66" width="236" height="46"
+             style="display:block;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,0.55))">
+          <defs>
+            <linearGradient id="arx-white" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="0.55" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#cdd5e2"/>
+            </linearGradient>
+            <linearGradient id="arx-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fcc92b"/>
+              <stop offset="1" stop-color="#f3a90a"/>
+            </linearGradient>
+            <radialGradient id="arx-glow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffd25a" stop-opacity="1"/>
+              <stop offset="0.5" stop-color="#f8b817" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#f8b817" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="arx-blur" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="1.1"/></filter>
+          </defs>
+
+          <!-- glow emas di bawah huruf -->
+          <ellipse cx="190" cy="57.5" rx="46" ry="2.6" fill="url(#arx-glow)" filter="url(#arx-blur)"/>
+
+          <!-- ARU -->
+          <g fill="url(#arx-white)" fill-rule="evenodd">
+            <!-- A -->
+            <path d="M0 56 L21 8 H35 L56 56 H42 L38.5 46 H17.5 L14 56 Z M21.8 35 H34.2 L28 18 Z"/>
+            <!-- R -->
+            <path d="M59 8 H88 Q105 8 105 24 Q105 37 92 40 L105 56 H90 L78 41 H72 V56 H59 Z M72 19 V30 H86 Q92 30 92 24.5 Q92 19 86 19 Z"/>
+            <!-- U -->
+            <path d="M110 8 H123 V38 Q123 45 132 45 Q141 45 141 38 V8 H154 V38 Q154 56 132 56 Q110 56 110 38 Z"/>
+          </g>
+
+          <!-- N emas -->
+          <path d="M159 56 V8 H172 L192 38 V8 H205 V56 H192 L172 26 V56 Z" fill="url(#arx-gold)"/>
+
+          <!-- IKA -->
+          <g fill="url(#arx-white)" fill-rule="evenodd">
+            <!-- I -->
+            <rect x="212" y="8" width="11" height="48"/>
+            <!-- K -->
+            <path d="M227 8 H240 V28 L257 8 H273 L252 31 L274 56 H258 L243 37 L240 40.5 V56 H227 Z"/>
+            <!-- A -->
+            <g transform="translate(276 0)">
+              <path d="M0 56 L21 8 H35 L56 56 H42 L38.5 46 H17.5 L14 56 Z M21.8 35 H34.2 L28 18 Z"/>
+            </g>
+          </g>
+
+          <!-- panah emas menyilang dari N ke kanan atas -->
+          <line x1="187" y1="51" x2="218" y2="9" stroke="#0a1830" stroke-opacity="0.75" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="187" y1="51" x2="218" y2="9" stroke="#f8b817" stroke-width="1.6" stroke-linecap="round"/>
+          <polygon points="224.5,-1 222.4,8.6 219.6,6 215.6,3.9" fill="#f8b817" stroke="#0a1830" stroke-opacity="0.5" stroke-width="0.6" stroke-linejoin="round"/>
+        </svg>
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6">Aviation Resource and Utilization Network<br>with Intelligent Key Analytics</div>
       <div style="font-size:11px;color:rgba(245,158,11,0.9);letter-spacing:1px;margin-top:4px;font-weight:600">Bandar Udara Internasional Kualanamu &middot; KNO</div>
@@ -819,6 +871,7 @@ window.addEventListener('load', ()=>{
     <button class="sb-btn" id="nb-historical" onclick="go('historical')"><span class="sb-ic">📊</span><span class="sb-text">Data Historis</span></button>
     <button class="sb-btn" id="nb-seasonal" onclick="go('seasonal')"><span class="sb-ic">🌙</span><span class="sb-text">Prognosa Event</span></button>
     <button class="sb-btn" id="nb-business" onclick="go('business')"><span class="sb-ic">💼</span><span class="sb-text">Delay Prediction</span></button>
+    <button class="sb-btn" id="nb-workforce" onclick="go('workforce')"><span class="sb-ic">👥</span><span class="sb-text">Workforce Intelligence</span><span class="sb-pill sb-pill-new sb-text">NEW</span></button>
     
   </div>
 
@@ -1824,7 +1877,7 @@ function getAllMethodsComparison(data, horizonYears=5){
 // ═══════════════════════════════════════════════════════════════════
 const PAGE_TITLES = {
   exec:'Executive Dashboard', daily:'Daily Forecasting', forecast:'Forecasting Center', historical:'Data Historis',
-  seasonal:'Prognosa Event', business:'Delay Prediction', risk:'Risk & Scenario Center', whatif:'What-if Simulator',
+  seasonal:'Prognosa Event', business:'Delay Prediction', workforce:'Workforce Intelligence', risk:'Risk & Scenario Center', whatif:'What-if Simulator',
   alerts:'Smart Alert Center', report:'Executive Report Center',
   import:'Import Data', tutorial:'Tutorial & Panduan Metode Proyeksi', manual:'Manual Book — Panduan Penggunaan SIPRAU',
 };
@@ -3037,6 +3090,7 @@ const PAGES = {
   get historical(){ return historical; },
   get seasonal()  { return progrosaEvent; },
   get business()  { return delayPrediction; },
+  get workforce() { return workforceIntel; },
   get risk()      { return risk; },
   get whatif()    { return whatif; },
   get alerts()    { return alerts; },
@@ -3045,6 +3099,753 @@ const PAGES = {
   get tutorial()  { return tutorial; },
   get manual()    { return manualBook; },
 };
+
+
+// ═══════════════════════════════════════════════════════════════════
+// WORKFORCE INTELLIGENCE — kebutuhan personel dari JADWAL penerbangan
+// Dasar: jadwal harian yang sudah ditetapkan (bukan forecast).
+// Beban tiap penerbangan dihitung per jendela layanan (relatif terhadap
+// STA/STD), dijumlah per slot 15 menit, lalu dibulatkan ke atas per titik
+// layanan (orang tidak bisa dipecah antar counter/gate/belt).
+// SEMUA parameter default adalah ASUMSI ILUSTRASI — ganti dengan SOP/standar KNO.
+// ═══════════════════════════════════════════════════════════════════
+const WF_FB_DOC = 'workforce_params';
+const WF_SLOT = 15, WF_NS = 96;
+const WF_COLORS = ['#3b82f6','#22c55e','#f59e0b','#a855f7','#14b8a6','#ef4444'];
+const WF_INT_DEFAULT = 'SIN,KUL,PEN,JHB,LGK,BKK,DMK,HKG,JED,MED,DOH,DXB,KMG,CAN,PVG,ICN,NRT,KIX,PER,SYD,MEL,HAN,SGN,MNL,TPE,BWN,KBR';
+// Alokasi counter check-in resmi KNO (pengumuman "Perubahan Lokasi Check-in Counter").
+// Pencocok: token <=2 huruf = kode IATA persis; token lebih panjang = potongan nama maskapai.
+const WF_ALLOC_DEFAULT = [
+  {name:'Garuda Indonesia',         match:'GA,GARUDA',                  scope:'ALL', range:'A1-A12'},
+  {name:'AirAsia',                  match:'QZ,AK,AIRASIA,AIRSASIA',     scope:'ALL', range:'A14-A18'},
+  {name:'Scoot',                    match:'TR,SCOOT',                   scope:'ALL', range:'B1-B4'},
+  {name:'SalamAir',                 match:'OV,SALAM',                   scope:'ALL', range:'B5-B9'},
+  {name:'Citilink',                 match:'QG,CITILINK',                scope:'ALL', range:'B14-B24'},
+  {name:'Batik Air',                match:'ID,BATIK',                   scope:'ALL', range:'C1-C4'},
+  {name:'Lion Air (Internasional)', match:'JT,LION',                    scope:'INT', range:'C5-C6'},
+  {name:'Wings Air',                match:'IW,WINGS',                   scope:'ALL', range:'C7'},
+  {name:'Pelita Air',               match:'IP,PELITA',                  scope:'ALL', range:'C8-C11'},
+  {name:'Malaysia Airlines',        match:'MH,MALAYSIA',                scope:'ALL', range:'C14-C18'},
+  {name:'Singapore Airlines',       match:'SQ,SINGAPORE',               scope:'ALL', range:'C19-C24'},
+  {name:'Lion Air (Domestik)',      match:'JT,LION',                    scope:'DOM', range:'D1-D8'},
+  {name:'Susi Air',                 match:'SI,SUSI',                    scope:'ALL', range:'D18'},
+  {name:'Super Air Jet',            match:'IU,SUPERJET,SUPER AIR',      scope:'ALL', range:'D19-D22'},
+];
+const WF_MONTHS = {january:1,januari:1,february:2,februari:2,march:3,maret:3,april:4,may:5,mei:5,june:6,juni:6,july:7,juli:7,august:8,agustus:8,september:9,october:10,oktober:10,november:11,december:12,desember:12};
+
+let WF = { params:null, rows:[], flights:[], date:null, fileName:'', loadedFb:false, res:null,
+           selFn:'checkin', info:null, acCounts:{}, codeClass:{}, paramsOpen:false };
+
+const wfEsc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function wfDefaultParams(){
+  return {
+    lfDom:80, lfInt:80, fallbackSeats:150, reservePct:0, intCodes:WF_INT_DEFAULT, seats:{},
+    counterSource:'alokasi', counterAlloc:WF_ALLOC_DEFAULT.map(a=>({...a})),
+    shifts:[{name:'Pagi',from:7,to:15},{name:'Siang',from:15,to:23},{name:'Malam',from:23,to:7}],
+    fns:[
+      {id:'checkin',   label:'Check-in',               on:true, applies:'DEP', start:-120, end:-45, mode:'pax',    rate:30, minPer:1, paxOnly:true,  point:'chk'},
+      {id:'gate',      label:'Boarding Gate',          on:true, applies:'DEP', start:-40,  end:-10, mode:'flight', rate:3,  minPer:0, paxOnly:true,  point:'gate'},
+      {id:'bag',       label:'Baggage Claim',          on:true, applies:'ARR', start:0,    end:30,  mode:'flight', rate:2,  minPer:0, paxOnly:true,  point:'bag'},
+      {id:'apron_arr', label:'Apron – Kedatangan',     on:true, applies:'ARR', start:-10,  end:30,  mode:'flight', rate:4,  minPer:0, paxOnly:false, point:null},
+      {id:'apron_dep', label:'Apron – Keberangkatan',  on:true, applies:'DEP', start:-45,  end:-5,  mode:'flight', rate:4,  minPer:0, paxOnly:false, point:null},
+    ]
+  };
+}
+function wfParams(){ if(!WF.params) WF.params = wfDefaultParams(); return WF.params; }
+function wfMergeParams(saved){
+  const d = wfDefaultParams(); if(!saved || typeof saved!=='object') return d;
+  ['lfDom','lfInt','fallbackSeats','reservePct'].forEach(k=>{ if(isFinite(saved[k])) d[k]=+saved[k]; });
+  if(typeof saved.intCodes==='string' && saved.intCodes.trim()) d.intCodes = saved.intCodes;
+  if(saved.seats && typeof saved.seats==='object') d.seats = saved.seats;
+  if(Array.isArray(saved.shifts) && saved.shifts.length===3) d.shifts = saved.shifts.map((s,i)=>({name:String(s.name||d.shifts[i].name), from:+s.from, to:+s.to}));
+  if(Array.isArray(saved.fns)) d.fns.forEach(f=>{ const s=saved.fns.find(x=>x.id===f.id); if(s){ ['on'].forEach(k=>{ if(typeof s[k]==='boolean') f[k]=s[k]; }); ['start','end','rate','minPer'].forEach(k=>{ if(isFinite(s[k])) f[k]=+s[k]; }); if(s.mode==='pax'||s.mode==='flight') f.mode=s.mode; } });
+  if(saved.counterSource==='alokasi' || saved.counterSource==='jadwal') d.counterSource = saved.counterSource;
+  if(Array.isArray(saved.counterAlloc)) d.counterAlloc = saved.counterAlloc.filter(a=>a && typeof a==='object')
+    .map(a=>({name:String(a.name||''), match:String(a.match||''), scope:['ALL','INT','DOM'].includes(a.scope)?a.scope:'ALL', range:String(a.range||'')}));
+  return d;
+}
+
+async function fbPushWorkforceParams(){
+  if(typeof FB_DB==='undefined' || !FB_DB) return;
+  try { await fbSave(FB_DB.collection('arunika').doc(WF_FB_DOC), { data: JSON.stringify(wfParams()), _ts: Date.now() }); }
+  catch(e){ console.warn('fbPushWorkforceParams:', e); }
+}
+async function fbLoadWorkforceParams(){
+  if(typeof FB_DB==='undefined' || !FB_DB) return false;
+  try {
+    const snap = await FB_DB.collection('arunika').doc(WF_FB_DOC).get();
+    if(snap.exists){ const d=snap.data(); if(d && d.data){ WF.params = wfMergeParams(JSON.parse(d.data)); return true; } }
+  } catch(e){ console.warn('fbLoadWorkforceParams:', e); }
+  return false;
+}
+
+// ── Parsing ────────────────────────────────────────────────────────
+function wfParseTime(v){
+  if(v==null) return null;
+  let s = String(v).trim(); if(!s) return null;
+  let m = s.match(/^(\d{1,2})[:.](\d{2})(?::\d{2})?\s*(AM|PM)?$/i);
+  if(m){
+    let h=+m[1], mi=+m[2]; const ap=m[3]&&m[3].toUpperCase();
+    if(ap==='PM' && h<12) h+=12; if(ap==='AM' && h===12) h=0;
+    return (h<24 && mi<60) ? h*60+mi : null;
+  }
+  if(/^0?\.\d+$/.test(s) || /^\d+\.\d+$/.test(s)){            // pecahan hari dari Excel
+    const f = parseFloat(s); const fr = f-Math.floor(f);
+    if(f>0 && f<2) return Math.round(fr*1440)%1440;
+  }
+  return null;
+}
+function wfDetectDate(raw){
+  for(let i=0;i<Math.min(4,raw.length);i++){
+    for(const c of raw[i]){
+      const m = String(c||'').match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+      if(m){ const mo = WF_MONTHS[m[2].toLowerCase()]; if(mo) return `${m[3]}-${String(mo).padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+    }
+  }
+  return null;
+}
+function wfFindColumns(hdr){
+  const norm = hdr.map(h=>String(h==null?'':h).toLowerCase().replace(/\s+/g,' ').trim());
+  const col = {};
+  const find = (key, tests)=>{ for(const t of tests){ const i = norm.findIndex(h=>t.test(h)); if(i>=0){ col[key]=i; return; } } };
+  find('airline', [/^airline$/, /^maskapai$/]);
+  find('code',    [/two letter|^code/]);
+  find('fltArr',  [/flight number arrival|number arrival|^arrival flight|flight arr/]);
+  find('fltDep',  [/flight number departure|number departure|^departure flight|flight dep/]);
+  find('type',    [/^type\s*aircraft$|^aircraft\s*type$|^type$|^tipe/]);
+  find('origin',  [/^origin$|^asal$/]);
+  find('dest',    [/^destination$|^dest$|^tujuan$/]);
+  find('sta',     [/^sta$/]);
+  find('std',     [/^std$/]);
+  find('ftype',   [/^flight type$/]);
+  find('stand',   [/parking|stand/]);
+  find('gate',    [/^gate$/]);
+  find('bag',     [/baggage|bagasi|belt/]);
+  find('chk',     [/check ?-?in|counter/]);
+  return col;
+}
+// "C1-4" / "c1-c4" → "C1-C4"; "D18" tetap; selain itu dikembalikan apa adanya (huruf besar, tanpa spasi)
+function wfCanonRange(x){
+  const k = String(x==null?'':x).trim().toUpperCase().replace(/\s+/g,'');
+  let m = k.match(/^([A-Z]+)(\d+)[-–]([A-Z]*)(\d+)$/);
+  if(m) return `${m[1]}${m[2]}-${m[1]}${m[4]}`;
+  return k;
+}
+const wfRangeSortKey = k => { const m = String(k).match(/^([A-Z]+)(\d+)/); return m ? m[1].charCodeAt(0)*1000 + (+m[2]) : 1e9; };
+// Cari aturan alokasi counter untuk satu baris jadwal (keberangkatan)
+function wfAllocFor(P, r, isInt){
+  const code = String(r.code||'').trim().toUpperCase(), name = String(r.airline||'').toUpperCase();
+  for(const a of (P.counterAlloc||[])){
+    if(a.scope==='INT' && !isInt) continue;
+    if(a.scope==='DOM' && isInt) continue;
+    if(wfCounterCap(wfCanonRange(a.range))==null) continue;           // rentang tidak valid → abaikan
+    const toks = String(a.match||'').split(/[,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);
+    if(toks.some(t => t.length<=2 ? t===code : name.includes(t))) return a;
+  }
+  return null;
+}
+function wfReadAllocFromDOM(){
+  const P = wfParams();
+  P.counterAlloc.forEach((a,i)=>{
+    const g = k => document.getElementById('wf-ca-'+i+'-'+k);
+    if(g('name') && g('match') && g('range') && g('scope')){
+      a.name = g('name').value.trim(); a.match = g('match').value.trim(); a.range = g('range').value.trim().toUpperCase();
+      a.scope = ['ALL','INT','DOM'].includes(g('scope').value) ? g('scope').value : 'ALL';
+    }
+  });
+}
+function wfAddAlloc(){ wfReadAllocFromDOM(); wfParams().counterAlloc.push({name:'',match:'',scope:'ALL',range:''}); WF.paramsOpen=true; wfRender(); }
+function wfDelAlloc(i){ wfReadAllocFromDOM(); wfParams().counterAlloc.splice(i,1); WF.paramsOpen=true; wfRender(); }
+
+function wfNormAc(raw){
+  const s = String(raw||'').toUpperCase().replace(/\s+/g,'');
+  const m = s.match(/\/(\d{2,3})[A-Z]?/);
+  const explicit = m ? +m[1] : null;
+  const base = s.replace(/\/.*$/,'');
+  if(/^B7\d{1,2}F$/.test(base) || /FREIGHT|CARGO/.test(base)) return {code:base||'KARGO', cargo:true, explicit:null};
+  let code;
+  if(/ATR/.test(base)) code='ATR72';
+  else if(/320/.test(base)) code='A320';   else if(/321/.test(base)) code='A321';   else if(/319/.test(base)) code='A319';
+  else if(/738/.test(base)) code='B738';   else if(/739/.test(base)) code='B739';
+  else if(/7M9/.test(base)) code='B7M9';   else if(/7M8/.test(base)) code='B7M8';
+  else if(/330/.test(base)) code='A330';   else if(/777/.test(base)) code='B777';
+  else if(/747/.test(base)) code='B747';   else if(/380/.test(base)) code='A380';
+  else code = base ? 'TIPE:'+base : 'TIPE:?';
+  return {code, cargo:false, explicit};
+}
+function wfKnownSeats(code){
+  const A = (typeof AIRCRAFT_TYPES!=='undefined') ? AIRCRAFT_TYPES : {};
+  const g = k => (A[k] && A[k].seats) || null;
+  const map = {ATR72:g('atr72'), A320:g('a320'), B738:g('b737'), B739:g('b737'), B7M9:g('b737'),
+               A330:g('a330'), B777:g('b777'), B747:g('b747'), A380:g('a380')};
+  return map[code] || null;
+}
+function wfParseSheet(raw){
+  let hi=-1, col=null;
+  for(let i=0;i<Math.min(10,raw.length);i++){
+    const c = wfFindColumns(raw[i]);
+    if(c.sta!=null && c.std!=null && c.fltArr!=null && c.fltDep!=null){ hi=i; col=c; break; }
+  }
+  if(hi<0) return {error:'Header kolom tidak ditemukan. Pastikan ada kolom: Flight Number Arrival, Flight Number Departure, Origin, Destination, STA, STD.'};
+  const miss = ['origin','dest'].filter(k=>col[k]==null);
+  if(miss.length) return {error:'Kolom wajib tidak ditemukan: '+miss.join(', ')};
+  const g = (r,k)=> col[k]!=null ? String(r[col[k]]==null?'':r[col[k]]).trim() : '';
+  const rows=[]; let skipped=0, crossMid=[], arrOnly=0, depOnly=0, typeSpell={}, noType=0;
+  for(let i=hi+1;i<raw.length;i++){
+    const r = raw[i]; const airline = g(r,'airline');
+    let sta = wfParseTime(g(r,'sta')), std = wfParseTime(g(r,'std'));
+    if(sta==null && std==null){
+      if(airline) skipped++;               // ada isi tapi tanpa jam valid
+      continue;                            // baris kosong / hanya nomor urut
+    }
+    let cm=false;
+    if(sta!=null && std!=null && std<sta){ std+=1440; cm=true; }
+    const typeRaw = g(r,'type'); if(typeRaw) typeSpell[typeRaw]=1; else noType++;
+    const clean = x=>{ x=String(x||'').trim(); return (x===''||x==='-')?'':x; };
+    const rec = {no:g(r,'no')||String(i-hi), airline:(airline||g(r,'code')||'?'), code:g(r,'code'),
+      fltArr:g(r,'fltArr'), fltDep:g(r,'fltDep'), typeRaw, orig:g(r,'origin').toUpperCase(), dest:g(r,'dest').toUpperCase(),
+      sta, std, stand:clean(g(r,'stand')), gate:clean(g(r,'gate')), bag:clean(g(r,'bag')), chk:clean(g(r,'chk'))};
+    if(cm) crossMid.push(`${rec.airline} ${rec.fltDep||rec.fltArr}`);
+    if(sta!=null && std==null) arrOnly++; if(std!=null && sta==null) depOnly++;
+    rows.push(rec);
+  }
+  return {rows, skipped, crossMid, arrOnly, depOnly, typeSpell:Object.keys(typeSpell), noType, hasType:col.type!=null,
+          hasPoints:{chk:col.chk!=null, gate:col.gate!=null, bag:col.bag!=null}};
+}
+
+function wfHandleFile(f){
+  if(!f) return;
+  const st = $('wf-status');
+  const ext = (f.name.split('.').pop()||'').toLowerCase();
+  const err = msg => { if(st) st.innerHTML = `<span style="color:var(--red2)">⛔ ${msg}</span>`; };
+  if(ext==='pdf'){ err('PDF belum didukung. Di Google Sheets pilih File → Download → Microsoft Excel (.xlsx) atau CSV.'); return; }
+  if(!['xlsx','xls','csv'].includes(ext)){ err('Format tidak didukung. Gunakan .xlsx, .xls, atau .csv.'); return; }
+  if(typeof XLSX==='undefined'){ err('Library Excel belum termuat. Periksa koneksi internet lalu muat ulang halaman.'); return; }
+  if(st) st.innerHTML = '<span style="color:var(--amber2)">⏳ Membaca file...</span>';
+  const rd = new FileReader();
+  rd.onload = e=>{
+    try{
+      const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const raw = XLSX.utils.sheet_to_json(ws, {header:1, raw:false, defval:''});
+      const out = wfParseSheet(raw);
+      if(out.error){ WF.rows=[]; WF.flights=[]; WF.res=null; WF.info=null; err(out.error); wfRender(); return; }
+      WF.rows = out.rows; WF.info = out; WF.fileName = f.name;
+      WF.date = wfDetectDate(raw) || WF.date;
+      wfBuild(); wfCompute();
+      wfRender();
+    }catch(ex){ console.error(ex); err('Gagal membaca file: '+wfEsc(ex.message||ex)); }
+  };
+  rd.readAsArrayBuffer(f);
+}
+
+// ── Bangun daftar pergerakan dari baris jadwal + parameter ─────────
+function wfBuild(){
+  const P = wfParams();
+  const intSet = new Set(String(P.intCodes).split(/[\s,;]+/).map(s=>s.trim().toUpperCase()).filter(Boolean));
+  const flights=[], acCounts={}, codeClass={}, explicitUsed={n:0};
+  const skipCode = new Set(['KNO','RON','XRON','EXRON','EXBASE','']);
+  WF.rows.forEach(r=>{
+    const ac = wfNormAc(r.typeRaw);
+    const mk = (type,t,place)=>{
+      const isInt = intSet.has(place);
+      if(/^[A-Z]{3}$/.test(place) && !skipCode.has(place)) codeClass[place] = isInt?'INT':'DOM';
+      let seats = 0, seatSrc = 'kargo';
+      if(!ac.cargo){
+        if(ac.explicit){ seats=ac.explicit; seatSrc='tipe'; explicitUsed.n++; }
+        else if(P.seats && +P.seats[ac.code]>0){ seats=+P.seats[ac.code]; seatSrc='param'; }
+        else if(wfKnownSeats(ac.code)){ seats=wfKnownSeats(ac.code); seatSrc='tabel'; }
+        else { seats=+P.fallbackSeats||150; seatSrc='default'; }
+      }
+      const lf = isInt ? P.lfInt : P.lfDom;
+      let chk = wfCanonRange(r.chk), chkSrc = 'jadwal';
+      if(type==='DEP' && !ac.cargo && P.counterSource!=='jadwal'){
+        const a = wfAllocFor(P, r, isInt);
+        if(a){ chk = wfCanonRange(a.range); chkSrc = 'alokasi'; }
+      }
+      flights.push({row:r.no, airline:r.airline, flt:(type==='ARR'?r.fltArr:r.fltDep), type, t, place, isInt,
+        ac:ac.code, cargo:ac.cargo, seats, seatSrc, pax: ac.cargo?0:Math.round(seats*lf/100),
+        stand:r.stand, gate:r.gate, bag:r.bag, chk, chkSrc, chkSheet:wfCanonRange(r.chk), code:r.code});
+    };
+    if(r.sta!=null) mk('ARR', r.sta, r.orig);
+    if(r.std!=null) mk('DEP', r.std, r.dest);
+    acCounts[ac.code] = (acCounts[ac.code]||0) + 1;
+  });
+  WF.flights = flights; WF.acCounts = acCounts; WF.codeClass = codeClass; WF.explicitUsed = explicitUsed.n;
+}
+
+// ── Hitung kebutuhan personel per slot 15 menit ────────────────────
+// Jumlah counter fisik dari kode rentang, mis. "C1-4" = 4, "B14-24" = 11, "C13" = 1
+function wfCounterCap(key){
+  const k = String(key||'').trim();
+  let m = k.match(/^[A-Za-z]*\s*(\d+)\s*[-–]\s*[A-Za-z]*\s*(\d+)$/);
+  if(m) return Math.abs(+m[2]-+m[1]) + 1;
+  m = k.match(/^[A-Za-z]*\s*(\d+)$/);
+  return m ? 1 : null;
+}
+function wfShiftSlots(sh){
+  const a = Math.max(0,Math.min(24,+sh.from))*4, b = Math.max(0,Math.min(24,+sh.to))*4, out=[];
+  if(a<b){ for(let i=a;i<b;i++) out.push(i); }
+  else if(a>b){ for(let i=a;i<WF_NS;i++) out.push(i); for(let i=0;i<b;i++) out.push(i); }
+  return out;
+}
+function wfCompute(){
+  const P = wfParams(), NS = WF_NS;
+  const res = {fns:[], clipped:0, missingPoint:{}, overCap:[], total:new Array(NS).fill(0)};
+  P.fns.filter(f=>f.on).forEach(fn=>{
+    const ev = WF.flights.filter(e=>e.type===fn.applies && (!fn.paxOnly || !e.cargo));
+    const pts = {};
+    ev.forEach(e=>{
+      const s = e.t + (+fn.start), en = e.t + (+fn.end);
+      if(!(en>s)) return;
+      const wh = (en-s)/60;
+      const eq = fn.mode==='pax' ? Math.max(+fn.minPer||0, e.pax/Math.max(0.0001,(+fn.rate)*wh)) : (+fn.rate||0);
+      let key = '(pool)';
+      if(fn.point){ key = e[fn.point] || '(tanpa data)'; if(key==='(tanpa data)') res.missingPoint[fn.id]=(res.missingPoint[fn.id]||0)+1; }
+      const p = pts[key] || (pts[key] = {arr:new Float64Array(NS), n:0});
+      p.n++;
+      if(s<0 || en>1440) res.clipped++;
+      const i0 = Math.max(0, Math.floor(s/WF_SLOT)), i1 = Math.min(NS-1, Math.ceil(en/WF_SLOT)-1);
+      for(let i=i0;i<=i1;i++) p.arr[i]+=eq;
+    });
+    const req = new Array(NS).fill(0), points=[];
+    Object.keys(pts).forEach(k=>{
+      const p = pts[k]; let pk=0, pki=0, need=0;
+      const cap = fn.point==='chk' ? wfCounterCap(k) : null;     // 1 petugas per counter fisik
+      for(let i=0;i<NS;i++){
+        const raw = Math.ceil(p.arr[i]-1e-6), c = cap ? Math.min(raw,cap) : raw;
+        if(raw>need) need=raw;
+        if(c>0) req[i]+=c; if(c>pk){ pk=c; pki=i; }
+      }
+      points.push({key:k, n:p.n, peak:pk, peakSlot:pki, need, cap, over:!!(cap && need>cap)});
+      if(cap && need>cap) res.overCap.push({fn:fn.label, key:k, need, cap});
+    });
+    points.sort((a,b)=> b.peak-a.peak || b.n-a.n || String(a.key).localeCompare(String(b.key),undefined,{numeric:true}));
+    let peak=0, peakSlot=0, hours=0;
+    req.forEach((v,i)=>{ if(v>peak){ peak=v; peakSlot=i; } hours+=v*WF_SLOT/60; res.total[i]+=v; });
+    const hourly = Array.from({length:24},(_,h)=>Math.max(req[h*4],req[h*4+1],req[h*4+2],req[h*4+3]));
+    res.fns.push({fn, req, hourly, peak, peakSlot, hours, points, nEvents:ev.length});
+  });
+  let tp=0, tps=0, th=0; res.total.forEach((v,i)=>{ if(v>tp){ tp=v; tps=i; } th+=v*WF_SLOT/60; });
+  res.totalPeak=tp; res.totalPeakSlot=tps; res.totalHours=th;
+  const f = 1 + (+P.reservePct||0)/100;
+  res.shifts = P.shifts.map(sh=>{
+    const slots = wfShiftSlots(sh);
+    const per = res.fns.map(r=> slots.length ? Math.ceil(Math.max(...slots.map(i=>r.req[i]))*f - 1e-9) : 0);
+    const tot = slots.length ? Math.ceil(Math.max(...slots.map(i=>res.total[i]))*f - 1e-9) : 0;
+    return {sh, slots:slots.length, per, tot};
+  });
+  // profil pergerakan per jam (hanya yang jatuh di tanggal ini)
+  res.arrH = new Array(24).fill(0); res.depH = new Array(24).fill(0); res.nextDay = 0;
+  WF.flights.forEach(e=>{ if(e.t>=1440){ res.nextDay++; return; } (e.type==='ARR'?res.arrH:res.depH)[Math.floor(e.t/60)]++; });
+  const movH = res.arrH.map((v,h)=>v+res.depH[h]); res.movPeak = Math.max(...movH); res.movPeakHour = movH.indexOf(res.movPeak);
+  // ringkasan
+  const arr = WF.flights.filter(e=>e.type==='ARR'), dep = WF.flights.filter(e=>e.type==='DEP');
+  const sum = (a,f)=>a.reduce((s,e)=>s+f(e),0);
+  res.sum = {arr:arr.length, dep:dep.length, cargo:WF.flights.filter(e=>e.cargo).length,
+    paxArr:sum(arr,e=>e.pax), paxDep:sum(dep,e=>e.pax),
+    intMov:WF.flights.filter(e=>e.isInt).length};
+  WF.res = res;
+}
+
+// ── Util tampilan ──────────────────────────────────────────────────
+const wfHM = slot => { const m=slot*WF_SLOT; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
+const wfSlotRange = slot => wfHM(slot)+'–'+wfHM(slot+1>=WF_NS?0:slot+1);
+const wfN = v => Math.round(v).toLocaleString('id-ID');
+function wfWindowText(fn){
+  const ref = fn.applies==='DEP' ? 'STD' : 'STA';
+  const f = o => ref + (o>0?'+':o<0?'−':'') + (o!==0?Math.abs(o):'');
+  return `${f(+fn.start)} s/d ${f(+fn.end)} mnt`;
+}
+function wfBasisText(fn){
+  return (fn.mode==='pax' ? `${fn.rate} pax/orang/jam, min ${fn.minPer}/penerbangan` : `${fn.rate} orang/penerbangan`) + ' · ' + wfWindowText(fn);
+}
+function wfIssues(){
+  const out=[]; const I=WF.info, R=WF.res, P=wfParams();
+  if(!I||!R) return out;
+  if(I.skipped>0) out.push({lvl:'warn', t:`${I.skipped} baris dilewati karena tidak punya jam STA/STD yang valid.`});
+  if(I.crossMid.length) out.push({lvl:'warn', t:`${I.crossMid.length} penerbangan berangkat setelah tengah malam (STD lebih kecil dari STA) → dianggap hari berikutnya (D+1) dan tidak masuk grafik hari ini: ${wfEsc(I.crossMid.join(', '))}.`});
+  const noSeat = Object.keys(WF.acCounts).filter(c=>{ const cargo=WF.flights.some(e=>e.ac===c&&e.cargo); return !cargo && !(+P.seats[c]>0) && !wfKnownSeats(c) && !WF.flights.some(e=>e.ac===c&&e.seatSrc==='tipe'); });
+  if(noSeat.length) out.push({lvl:'warn', t:`Tipe pesawat tanpa kapasitas standar: ${wfEsc(noSeat.map(c=>c+' ('+WF.acCounts[c]+' baris)').join(', '))}. Dipakai kursi default ${P.fallbackSeats}; isi kapasitas di panel Parameter.`});
+  if(!I.hasType) out.push({lvl:'warn', t:'Kolom tipe pesawat tidak ditemukan — semua penerbangan memakai kursi default.'});
+  if(I.typeSpell.length) out.push({lvl:'info', t:`${I.typeSpell.length} penulisan tipe pesawat (${wfEsc(I.typeSpell.join(', '))}) diseragamkan menjadi ${Object.keys(WF.acCounts).length} tipe: ${wfEsc(Object.entries(WF.acCounts).map(([c,n])=>c+' ×'+n).join(', '))}.`});
+  if(WF.explicitUsed) out.push({lvl:'info', t:`${WF.explicitUsed} pergerakan memakai konfigurasi kursi yang tertulis di kolom tipe (mis. "B 739/213Y" = 213 kursi).`});
+  if(R.sum.cargo) out.push({lvl:'info', t:`${R.sum.cargo} pergerakan kargo tidak dihitung pada fungsi penumpang (check-in, gate, baggage claim); hanya masuk Apron.`});
+  if(I.arrOnly||I.depOnly) out.push({lvl:'info', t:`${I.arrOnly} baris hanya kedatangan (pesawat menginap/RON) dan ${I.depOnly} baris hanya keberangkatan (EXBASE/EXRON/XRON) — keduanya diperlakukan sesuai jam yang ada.`});
+  const cc = Object.entries(WF.codeClass); const intL = cc.filter(([,v])=>v==='INT').map(([k])=>k).sort(), domL = cc.filter(([,v])=>v==='DOM').map(([k])=>k).sort();
+  out.push({lvl:'info', t:`Klasifikasi bandara dari kode — INT: ${intL.join(', ')||'-'} · DOM: ${domL.join(', ')||'-'}. Kode di luar daftar INT dianggap domestik; periksa dan sesuaikan di Parameter.`});
+  out.push({lvl:'info', t:`Penumpang adalah ESTIMASI = kursi × load factor (DOM ${P.lfDom}%, INT ${P.lfInt}%), bukan data penumpang aktual.`});
+  if(R.overCap.length) out.push({lvl:'warn', t:`Beban melebihi jumlah counter fisik: ${wfEsc(R.overCap.map(o=>o.fn+' '+o.key+' (butuh '+o.need+' petugas, hanya '+o.cap+' counter)').join('; '))}. Kebutuhan personel dibatasi sebesar jumlah counter; selisihnya berarti antrean berpotensi menumpuk, jadi jendela check-in atau alokasi counter perlu ditinjau.`});
+  if(P.counterSource!=='jadwal'){
+    const dep = WF.flights.filter(e=>e.type==='DEP' && !e.cargo), diff = {}, miss = {};
+    dep.forEach(e=>{
+      if(e.chkSrc==='alokasi'){ if(e.chkSheet && e.chkSheet!==e.chk){ const k = e.airline+' | '+e.chkSheet+' → '+e.chk; diff[k]=(diff[k]||0)+1; } }
+      else { const k = e.airline+' ('+(e.chkSheet||'tanpa counter')+')'; miss[k]=(miss[k]||0)+1; }
+    });
+    const dl = Object.entries(diff), ml = Object.entries(miss);
+    const dn = dl.reduce((a,[,n])=>a+n,0);
+    out.push({lvl:'info', t:'Counter check-in mengikuti alokasi resmi per maskapai (panel Parameter → Alokasi counter), bukan kolom Check-in Counter di jadwal.'});
+    if(dl.length) out.push({lvl:'warn', t:`Kolom Check-in Counter di jadwal berbeda dari alokasi resmi untuk ${dn} keberangkatan: ${wfEsc(dl.slice(0,10).map(([k,n])=>k.replace(' | ',': jadwal ')+' ('+n+')').join('; '))}${dl.length>10?'; …':''}. Aplikasi memakai alokasi resmi; kolom jadwal kemungkinan masih memuat alokasi lama.`});
+    if(ml.length) out.push({lvl:'warn', t:`Maskapai tanpa aturan alokasi counter (memakai kolom jadwal apa adanya): ${wfEsc(ml.map(([k,n])=>k+' ×'+n).join(', '))}. Tambahkan di panel Parameter jika perlu.`});
+  } else {
+    out.push({lvl:'info', t:'Counter check-in memakai kolom Check-in Counter di file jadwal apa adanya (alokasi resmi dinonaktifkan di Parameter).'});
+  }
+  Object.keys(R.missingPoint).forEach(id=>{ const f=P.fns.find(x=>x.id===id); out.push({lvl:'warn', t:`${f?f.label:id}: ${R.missingPoint[id]} penerbangan tanpa data titik layanan di jadwal (digabung sebagai "(tanpa data)").`}); });
+  if(R.clipped) out.push({lvl:'info', t:`${R.clipped} jendela layanan melewati batas 00:00/24:00 dan terpotong — beban di luar tanggal ini tidak ikut terhitung (bergantung jadwal hari sebelum/sesudahnya).`});
+  return out;
+}
+
+// ── Halaman ────────────────────────────────────────────────────────
+function workforceIntel(){
+  wfParams();
+  $('content').innerHTML = `
+  ${dsBanner()}
+  <div class="card mb14" style="background:linear-gradient(135deg,rgba(20,184,166,.08),rgba(59,130,246,.06))">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-size:36px">👥</div>
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:16px;font-weight:700;color:var(--t1)">Workforce Intelligence</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px">
+          Kebutuhan personel per jam, per fungsi, dan per titik layanan — dihitung dari <strong>jadwal penerbangan yang sudah ditetapkan</strong>, bukan dari forecast.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb14" style="border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.05)">
+    <div style="font-size:11px;color:var(--t2);line-height:1.7">
+      ⚠ <strong style="color:var(--amber2)">Parameter awal adalah asumsi ilustrasi</strong> (produktivitas, jendela layanan, jumlah petugas, load factor) — bukan standar resmi KNO.
+      Ganti di panel <strong>Parameter</strong> dengan SOP/standar unit sebelum hasilnya dipakai untuk keputusan penjadwalan.
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="card-hdr">
+      <span class="card-title">📋 Upload Jadwal Penerbangan</span>
+      <span style="font-size:10px;color:var(--t3)">.xlsx / .xls / .csv · kolom dibaca berdasarkan nama header</span>
+    </div>
+    <div onclick="document.getElementById('wf-file').click()"
+      ondragover="event.preventDefault();this.style.borderColor='var(--teal2)'"
+      ondragleave="this.style.borderColor='var(--bdr2)'"
+      ondrop="event.preventDefault();this.style.borderColor='var(--bdr2)';wfHandleFile(event.dataTransfer.files[0])"
+      style="border:2px dashed var(--bdr2);border-radius:10px;padding:20px;text-align:center;cursor:pointer;margin:6px 0">
+      <div style="font-size:26px">📂</div>
+      <div style="font-size:12px;color:var(--t2);margin-top:4px">Klik atau tarik file jadwal harian ke sini</div>
+      <div style="font-size:10px;color:var(--t3);margin-top:3px">Kolom dikenali: Airline, Flight Number Arrival/Departure, Type, Origin, Destination, STA, STD, Parking Stand, Gate, Baggage Claim, CheckIn Counter</div>
+      <input type="file" id="wf-file" accept=".xlsx,.xls,.csv" style="display:none" onchange="wfHandleFile(this.files[0]);this.value=''">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <span id="wf-status" style="font-size:11px;color:var(--t3)"></span>
+      <span style="margin-left:auto;font-size:11px;color:var(--t3)">Tanggal jadwal
+        <input type="date" id="wf-date" value="${WF.date||''}" onchange="WF.date=this.value||null;wfRender()"
+          style="background:var(--card2);border:1px solid var(--bdr);border-radius:7px;padding:4px 8px;font-size:11px;color:var(--t1);margin-left:6px">
+      </span>
+    </div>
+  </div>
+
+  <div id="wf-results"></div>`;
+  wfRender();
+  if(!WF.loadedFb){
+    WF.loadedFb = true;
+    fbLoadWorkforceParams().then(ok=>{
+      if(ok && STATE.currentPage==='workforce'){ if(WF.rows.length){ wfBuild(); wfCompute(); } wfRender(); }
+    });
+  }
+}
+
+function wfRender(){
+  const box = $('wf-results'); if(!box) return;
+  killCharts();
+  const st = $('wf-status');
+  const P = wfParams(), R = WF.res;
+  if(!R || !WF.flights.length){
+    if(st && !st.innerHTML) st.innerHTML = 'Belum ada jadwal dimuat.';
+    box.innerHTML = `<div class="card" style="text-align:center;padding:30px;color:var(--t3);font-size:12px">
+      Unggah jadwal penerbangan harian untuk melihat kebutuhan personel.<br>
+      <span style="font-size:10px">Tip: di Google Sheets pilih File → Download → Microsoft Excel (.xlsx). PDF belum didukung karena kolom mudah bergeser.</span></div>
+      ${wfParamsPanelHTML()}`;
+    return;
+  }
+  if(st) st.innerHTML = `<span style="color:var(--green2)">✅ ${wfEsc(WF.fileName)}: ${WF.rows.length} baris → ${WF.flights.length} pergerakan (${R.sum.arr} ARR + ${R.sum.dep} DEP)</span>`;
+  const dI=$('wf-date'); if(dI && WF.date) dI.value = WF.date;
+
+  // catatan Disruption Event aktif pada tanggal jadwal (belum dipakai di perhitungan)
+  let disr = '';
+  if(WF.date && typeof getActiveDisruptionsForDate==='function'){
+    const evs = getActiveDisruptionsForDate(new Date(WF.date+'T00:00:00'));
+    if(evs.length) disr = `<div class="card mb14" style="border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.05)">
+      <div style="font-size:11px;color:var(--t2);line-height:1.7">⚠️ Ada <strong style="color:var(--red2)">${evs.length} Disruption Event aktif</strong> pada ${wfEsc(WF.date)}:
+      ${wfEsc(evs.map(e=>e.name+' (-'+e.impactPct+'%)').join(', '))}. Perhitungan di bawah <strong>belum memakai event ini</strong> — ini kebutuhan untuk jadwal normal sesuai file yang diunggah.</div></div>`;
+  }
+
+  const issues = wfIssues();
+  const issueHTML = issues.map(i=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(30,50,90,.3);font-size:11px;line-height:1.55;color:var(--t2)">
+      <span>${i.lvl==='warn'?'⚠️':'ℹ️'}</span><span>${i.t}</span></div>`).join('');
+  const nWarn = issues.filter(i=>i.lvl==='warn').length;
+
+  const shiftHead = R.shifts.map(s=>`<th class="td-r">${wfEsc(s.sh.name)}<br><span style="font-weight:500;text-transform:none">${String(s.sh.from).padStart(2,'0')}–${String(s.sh.to).padStart(2,'0')}</span></th>`).join('');
+  const fnRows = R.fns.map((r,ix)=>`<tr>
+      <td style="color:var(--t1);font-weight:600"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${WF_COLORS[ix%WF_COLORS.length]};margin-right:7px"></span>${wfEsc(r.fn.label)}</td>
+      <td style="font-size:10px;color:var(--t3)">${wfEsc(wfBasisText(r.fn))}</td>
+      <td class="td-r">${r.nEvents}</td>
+      <td class="td-r" style="color:var(--t1);font-weight:700">${r.peak}</td>
+      <td class="td-r">${r.peak?wfSlotRange(r.peakSlot):'-'}</td>
+      <td class="td-r">${wfN(r.hours)}</td>
+      ${R.shifts.map(s=>`<td class="td-r" style="color:var(--blue2);font-weight:700">${s.per[ix]}</td>`).join('')}
+    </tr>`).join('');
+  const totalRow = `<tr style="background:rgba(59,130,246,.07)">
+      <td style="color:var(--t1);font-weight:800">Total (semua fungsi)</td>
+      <td style="font-size:10px;color:var(--t3)">puncak bersamaan, bukan jumlah puncak</td>
+      <td class="td-r" style="color:var(--t3)">—</td>
+      <td class="td-r" style="color:var(--t1);font-weight:800">${R.totalPeak}</td>
+      <td class="td-r">${R.totalPeak?wfSlotRange(R.totalPeakSlot):'-'}</td>
+      <td class="td-r">${wfN(R.totalHours)}</td>
+      ${R.shifts.map(s=>`<td class="td-r" style="color:var(--blue2);font-weight:800">${s.tot}</td>`).join('')}
+    </tr>`;
+
+  if(!R.fns.some(r=>r.fn.id===WF.selFn)) WF.selFn = R.fns.length ? R.fns[0].fn.id : '';
+  const selOpts = R.fns.map(r=>`<option value="${r.fn.id}" ${r.fn.id===WF.selFn?'selected':''}>${wfEsc(r.fn.label)}</option>`).join('');
+
+  box.innerHTML = `
+  ${disr}
+  <div class="mb14" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+    <div class="card" style="text-align:center">
+      <div style="font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Total Pergerakan</div>
+      <div style="font-size:26px;font-weight:900;color:var(--blue2);margin-top:6px">${R.sum.arr+R.sum.dep}</div>
+      <div style="font-size:10px;color:var(--t3)">${R.sum.arr} kedatangan · ${R.sum.dep} keberangkatan</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Puncak Pergerakan</div>
+      <div style="font-size:26px;font-weight:900;color:var(--amber2);margin-top:6px">${String(R.movPeakHour).padStart(2,'0')}:00</div>
+      <div style="font-size:10px;color:var(--t3)">${R.movPeak} pergerakan dalam 1 jam</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Estimasi Penumpang</div>
+      <div style="font-size:26px;font-weight:900;color:var(--green2);margin-top:6px">${wfN(R.sum.paxArr+R.sum.paxDep)}</div>
+      <div style="font-size:10px;color:var(--t3)">ARR ~${wfN(R.sum.paxArr)} · DEP ~${wfN(R.sum.paxDep)} (kursi × LF)</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Puncak Kebutuhan Personel</div>
+      <div style="font-size:26px;font-weight:900;color:var(--purple2);margin-top:6px">${R.totalPeak}</div>
+      <div style="font-size:10px;color:var(--t3)">orang bersamaan · ${R.totalPeak?wfSlotRange(R.totalPeakSlot):'-'}</div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="card-hdr"><span class="card-title">🔎 Validasi & Catatan Data</span>
+      <span style="font-size:10px;color:${nWarn?'var(--amber2)':'var(--green2)'}">${nWarn?nWarn+' peringatan':'tidak ada peringatan'}</span></div>
+    ${issueHTML}
+  </div>
+
+  <div class="mb14" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px">
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">✈ Pergerakan per Jam (STA/STD)</span></div>
+      <div style="height:240px"><canvas id="wf-ch-mov"></canvas></div>
+      ${R.nextDay?`<div style="font-size:10px;color:var(--t3);margin-top:6px">${R.nextDay} pergerakan D+1 tidak ditampilkan.</div>`:''}
+    </div>
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">👥 Kebutuhan Personel per Jam (puncak dalam jam)</span></div>
+      <div style="height:240px"><canvas id="wf-ch-req"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="card-hdr"><span class="card-title">📊 Ringkasan Kebutuhan per Fungsi & Shift</span>
+      <button onclick="wfExport()" style="background:var(--card2);border:1px solid var(--bdr2);border-radius:7px;padding:5px 12px;font-size:11px;color:var(--teal2);cursor:pointer;font-weight:600">⬇ Ekspor Excel</button></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Fungsi</th><th>Dasar hitung (parameter)</th><th class="td-r">Penerbangan</th><th class="td-r">Puncak (orang)</th><th class="td-r">Jam puncak</th><th class="td-r">Jam-orang</th>${shiftHead}</tr>
+      ${fnRows}${totalRow}
+    </table></div>
+    <div style="font-size:10px;color:var(--t3);margin-top:8px;line-height:1.6">
+      Angka per shift = puncak kebutuhan di dalam shift${(+P.reservePct)?` ditambah cadangan ${P.reservePct}%`:' (cadangan cuti/sakit/pelatihan = 0%, atur di Parameter)'}.
+      Hasil berupa tangga: dibulatkan ke atas per titik layanan. Ini alat bantu perencanaan, bukan penjadwalan otomatis.
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="card-hdr"><span class="card-title">📍 Rincian per Titik Layanan</span>
+      <select onchange="WF.selFn=this.value;wfRenderPoints()" style="background:var(--card2);border:1px solid var(--bdr);border-radius:7px;padding:4px 10px;font-size:11px;color:var(--t1)">${selOpts}</select></div>
+    <div id="wf-points"></div>
+  </div>
+
+  ${wfParamsPanelHTML()}`;
+
+  wfRenderPoints();
+  setTimeout(()=>{
+    const legend = {display:true, position:'bottom', labels:{color:'#8b949e', boxWidth:10, font:{size:10}}};
+    const hrs = Array.from({length:24},(_,h)=>String(h).padStart(2,'0'));
+    if($('wf-ch-mov')){
+      const o = GO(); o.plugins = {...o.plugins, legend, datalabels:{display:false}};
+      charts.wfMov = new Chart($('wf-ch-mov'), {type:'bar', data:{labels:hrs, datasets:[
+        {label:'Kedatangan', data:R.arrH, backgroundColor:'#3b82f6', borderRadius:3},
+        {label:'Keberangkatan', data:R.depH, backgroundColor:'#f59e0b', borderRadius:3}]}, options:o});
+    }
+    if($('wf-ch-req')){
+      const o = GO(); o.plugins = {...o.plugins, legend, datalabels:{display:false}};
+      o.scales = {x:{...o.scales.x, stacked:true}, y:{...o.scales.y, stacked:true, ticks:{...o.scales.y.ticks, precision:0}}};
+      charts.wfReq = new Chart($('wf-ch-req'), {type:'bar', data:{labels:hrs, datasets:R.fns.map((r,ix)=>({
+        label:r.fn.label, data:r.hourly, backgroundColor:WF_COLORS[ix%WF_COLORS.length], borderRadius:2}))}, options:o});
+    }
+  }, 30);
+}
+
+function wfRenderPoints(){
+  const box = $('wf-points'); const R = WF.res; if(!box || !R) return;
+  const r = R.fns.find(x=>x.fn.id===WF.selFn); if(!r){ box.innerHTML=''; return; }
+  const P = wfParams();
+  const isPool = !r.fn.point, isChk = r.fn.point==='chk';
+  const ptName = {chk:'Counter check-in', gate:'Gate', bag:'Belt baggage claim'}[r.fn.point] || 'Titik';
+  let rows = r.points.map(p=>({...p, names:''}));
+  if(isChk){
+    // Tampilkan seluruh alokasi resmi (urut pulau A→D seperti pengumuman), termasuk yang tidak ada penerbangan hari ini
+    const byKey = {}; r.points.forEach(p=>byKey[p.key]=p);
+    const map = {};
+    (P.counterAlloc||[]).forEach(a=>{ const k = wfCanonRange(a.range); if(wfCounterCap(k)==null) return; (map[k] = map[k] || {key:k, alloc:[]}).alloc.push(a.name); });
+    r.points.forEach(p=>{ if(!map[p.key]) map[p.key] = {key:p.key, alloc:[]}; });
+    rows = Object.values(map).map(x=>{
+      const p = byKey[x.key] || {key:x.key, n:0, peak:0, peakSlot:0, need:0, cap:wfCounterCap(x.key), over:false};
+      const fl = [...new Set(WF.flights.filter(e=>e.type==='DEP' && !e.cargo && (e.chk||'(tanpa data)')===x.key).map(e=>e.airline))];
+      return {...p, names: x.alloc.length ? x.alloc.join(' · ') : (fl.join(', ')+' (dari jadwal)')};
+    }).sort((a,b)=> wfRangeSortKey(a.key)-wfRangeSortKey(b.key) || String(a.key).localeCompare(String(b.key)));
+  }
+  const hasCap = rows.some(p=>p.cap!=null);
+  const cols = 4 + (isChk?1:0) + (hasCap?2:0);
+  box.innerHTML = `<div class="tbl-wrap"><table>
+    <tr><th>${isPool?'Cakupan':ptName}</th>${isChk?'<th>Maskapai (alokasi)</th>':''}<th class="td-r">Penerbangan</th><th class="td-r">Puncak (orang)</th><th class="td-r">Jam puncak</th>${hasCap?'<th class="td-r">Counter tersedia</th><th>Status</th>':''}</tr>
+    ${rows.map(p=>{ const idle = !p.n;
+      return `<tr style="${idle?'opacity:.55':''}"><td style="color:var(--t1);font-weight:600">${wfEsc(p.key==='(pool)'?'Seluruh apron (digabung)':p.key)}</td>
+      ${isChk?`<td style="font-size:10px;color:var(--t2)">${wfEsc(p.names)}</td>`:''}
+      <td class="td-r">${p.n}</td><td class="td-r" style="font-weight:700;color:var(--blue2)">${idle?'—':p.peak}</td>
+      <td class="td-r">${p.peak?wfSlotRange(p.peakSlot):'-'}</td>
+      ${hasCap?`<td class="td-r">${p.cap!=null?p.cap:'-'}</td><td style="font-size:10px;color:${idle?'var(--t3)':p.over?'var(--amber2)':'var(--green2)'}">${p.cap==null?'-':idle?'tidak ada penerbangan hari ini':p.over?'⚠ butuh '+p.need+' > '+p.cap+' counter':'cukup'}</td>`:''}</tr>`; }).join('') || `<tr><td colspan="${cols}" style="color:var(--t3)">Tidak ada penerbangan untuk fungsi ini.</td></tr>`}
+  </table></div>
+  <div style="font-size:10px;color:var(--t3);margin-top:8px">${isPool?'Apron tidak punya titik tetap, sehingga beban digabung dalam satu kolam personel.':'Tiap titik dibulatkan ke atas sendiri-sendiri: petugas satu '+ptName.toLowerCase()+' tidak bisa melayani titik lain pada saat yang sama.'+(hasCap?' Untuk check-in, kebutuhan dibatasi jumlah counter fisik pada kode rentang (mis. C1-C4 = 4 counter).':'')}${isChk&&P.counterSource!=='jadwal'?' Rentang dan maskapai mengikuti alokasi resmi KNO.':''}</div>`;
+}
+
+// ── Panel parameter ────────────────────────────────────────────────
+function wfParamsPanelHTML(){
+  const P = wfParams();
+  const inp = (id,val,w=70,extra='') => `<input id="${id}" value="${wfEsc(val)}" ${extra} style="width:${w}px;background:var(--card2);border:1px solid var(--bdr);border-radius:6px;padding:4px 7px;font-size:11px;color:var(--t1)">`;
+  const codes = Object.keys(WF.acCounts);
+  const seatRows = codes.map((c,ix)=>{
+    const cargo = WF.flights.some(e=>e.ac===c && e.cargo);
+    const def = (+P.seats[c]>0) ? +P.seats[c] : (wfKnownSeats(c) || '');
+    return `<tr><td style="color:var(--t1);font-weight:600">${wfEsc(c)}</td><td class="td-r">${WF.acCounts[c]}</td>
+      <td>${cargo?'<span style="color:var(--t3);font-size:10px">kargo — tanpa penumpang</span>'
+        : inp('wf-seat-'+ix, def, 70, `data-code="${wfEsc(c)}" placeholder="${P.fallbackSeats}"`)}</td></tr>`;
+  }).join('');
+  const fnRows = P.fns.map(f=>`<tr>
+      <td><input type="checkbox" id="wf-fn-${f.id}-on" ${f.on?'checked':''}></td>
+      <td style="color:var(--t1);font-weight:600">${wfEsc(f.label)}<div style="font-size:9px;color:var(--t3);font-weight:400">${f.applies==='DEP'?'berdasarkan STD':'berdasarkan STA'} · ${f.paxOnly?'hanya pesawat penumpang':'termasuk kargo'}</div></td>
+      <td>${inp('wf-fn-'+f.id+'-start', f.start, 60)}</td><td>${inp('wf-fn-'+f.id+'-end', f.end, 60)}</td>
+      <td><select id="wf-fn-${f.id}-mode" style="background:var(--card2);border:1px solid var(--bdr);border-radius:6px;padding:4px 6px;font-size:11px;color:var(--t1)">
+        <option value="pax" ${f.mode==='pax'?'selected':''}>per penumpang</option><option value="flight" ${f.mode==='flight'?'selected':''}>per penerbangan</option></select></td>
+      <td>${inp('wf-fn-'+f.id+'-rate', f.rate, 60)}</td><td>${inp('wf-fn-'+f.id+'-min', f.minPer, 50)}</td></tr>`).join('');
+  const sel = (id,v) => `<select id="${id}" style="background:var(--card2);border:1px solid var(--bdr);border-radius:6px;padding:4px 6px;font-size:11px;color:var(--t1)">
+      ${[['ALL','Semua'],['INT','Internasional'],['DOM','Domestik']].map(([k,t])=>`<option value="${k}" ${v===k?'selected':''}>${t}</option>`).join('')}</select>`;
+  const allocRows = (P.counterAlloc||[]).map((a,i)=>`<tr>
+      <td>${inp('wf-ca-'+i+'-name', a.name, 150)}</td>
+      <td>${inp('wf-ca-'+i+'-match', a.match, 160, 'placeholder="GA,GARUDA"')}</td>
+      <td>${sel('wf-ca-'+i+'-scope', a.scope)}</td>
+      <td>${inp('wf-ca-'+i+'-range', a.range, 90, 'placeholder="A1-A12"')}</td>
+      <td><button onclick="wfDelAlloc(${i})" title="Hapus baris" style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--red2);cursor:pointer">🗑</button></td></tr>`).join('');
+  const shRows = P.shifts.map((s,i)=>`<tr><td>${inp('wf-sh-'+i+'-name', s.name, 90)}</td><td>${inp('wf-sh-'+i+'-from', s.from, 50)}</td><td>${inp('wf-sh-'+i+'-to', s.to, 50)}</td></tr>`).join('');
+  return `
+  <details class="card mb14" ${WF.paramsOpen?'open':''} ontoggle="WF.paramsOpen=this.open">
+    <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.55px">⚙️ Parameter (klik untuk membuka)</summary>
+    <div style="margin-top:12px">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--t3);margin-bottom:12px">
+        <span>Load factor DOM (%) ${inp('wf-p-lfdom', P.lfDom, 55)}</span>
+        <span>Load factor INT (%) ${inp('wf-p-lfint', P.lfInt, 55)}</span>
+        <span>Kursi default tipe tak dikenal ${inp('wf-p-fb', P.fallbackSeats, 55)}</span>
+        <span>Cadangan personel (%) ${inp('wf-p-res', P.reservePct, 55)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:12px">Kode bandara INTERNASIONAL (pisah koma; selain ini dianggap domestik)<br>
+        <textarea id="wf-p-int" rows="2" style="width:100%;margin-top:4px;background:var(--card2);border:1px solid var(--bdr);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--t1);font-family:inherit">${wfEsc(P.intCodes)}</textarea></div>
+
+      <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Fungsi layanan (offset menit terhadap STD/STA; negatif = sebelum)</div>
+      <div class="tbl-wrap"><table><tr><th>Aktif</th><th>Fungsi</th><th>Mulai</th><th>Selesai</th><th>Dasar</th><th>Tarif</th><th>Min/penerbangan</th></tr>${fnRows}</table></div>
+      <div style="font-size:10px;color:var(--t3);margin:6px 0 14px">Tarif: "per penumpang" = pax yang dilayani per petugas per jam; "per penerbangan" = jumlah petugas yang dibutuhkan selama jendela layanan.</div>
+
+      <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Alokasi counter check-in per maskapai</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:8px">Sumber counter
+        <select id="wf-p-csrc" style="margin-left:6px;background:var(--card2);border:1px solid var(--bdr);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--t1)">
+          <option value="alokasi" ${P.counterSource!=='jadwal'?'selected':''}>Alokasi resmi (tabel di bawah) — disarankan</option>
+          <option value="jadwal" ${P.counterSource==='jadwal'?'selected':''}>Kolom Check-in Counter di file jadwal</option></select></div>
+      <div class="tbl-wrap"><table><tr><th>Maskapai</th><th>Pencocok (kode IATA / nama)</th><th>Cakupan</th><th>Counter</th><th></th></tr>${allocRows}</table></div>
+      <button onclick="wfAddAlloc()" style="margin-top:8px;background:var(--card2);border:1px solid var(--bdr2);border-radius:7px;padding:5px 12px;font-size:11px;color:var(--teal2);cursor:pointer;font-weight:600">+ Tambah baris</button>
+      <div style="font-size:10px;color:var(--t3);margin:6px 0 14px;line-height:1.6">Default mengikuti pengumuman KNO "Perubahan Lokasi Check-in Counter". Pencocok: token 1–2 huruf = kode IATA persis (kolom Two Letter Code); token lebih panjang = potongan nama maskapai. Lion dipisah internasional/domestik menurut tujuan keberangkatan. AirAsia (QZ dan AK) diasumsikan sama karena pengumuman hanya menulis "AirAsia".</div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">
+        <div><div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Kapasitas kursi per tipe (dari jadwal)</div>
+          <div class="tbl-wrap"><table><tr><th>Tipe</th><th class="td-r">Baris</th><th>Kursi</th></tr>${seatRows||'<tr><td colspan="3" style="color:var(--t3)">Muncul setelah jadwal dimuat.</td></tr>'}</table></div></div>
+        <div><div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Shift (jam mulai–selesai, 0–24)</div>
+          <div class="tbl-wrap"><table><tr><th>Nama</th><th>Mulai</th><th>Selesai</th></tr>${shRows}</table></div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button onclick="wfApplyParams()" style="background:linear-gradient(135deg,var(--teal2),#0d9488);color:#fff;border:none;border-radius:7px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer">💾 Terapkan & Hitung Ulang</button>
+        <button onclick="wfResetParams()" style="background:var(--card2);border:1px solid var(--bdr2);border-radius:7px;padding:8px 18px;font-size:12px;color:var(--t2);cursor:pointer;font-weight:600">Reset ke Default</button>
+      </div>
+    </div>
+  </details>`;
+}
+function wfApplyParams(){
+  const P = wfParams(), num = (id,fb)=>{ const v=parseFloat(String(($(id)||{}).value).replace(',','.')); return isFinite(v)?v:fb; };
+  P.lfDom = Math.min(100,Math.max(0,num('wf-p-lfdom',P.lfDom))); P.lfInt = Math.min(100,Math.max(0,num('wf-p-lfint',P.lfInt)));
+  P.fallbackSeats = Math.max(1,num('wf-p-fb',P.fallbackSeats)); P.reservePct = Math.max(0,num('wf-p-res',P.reservePct));
+  const ic = ($('wf-p-int')||{}).value; if(ic && ic.trim()) P.intCodes = ic.trim().toUpperCase();
+  document.querySelectorAll('[id^="wf-seat-"]').forEach(el=>{ const c=el.dataset.code, v=parseFloat(el.value); if(c){ if(v>0) P.seats[c]=v; else delete P.seats[c]; } });
+  const cs = ($('wf-p-csrc')||{}).value; if(cs==='alokasi' || cs==='jadwal') P.counterSource = cs;
+  wfReadAllocFromDOM();
+  P.counterAlloc = P.counterAlloc.filter(a=>a.name || a.match || a.range);
+  const badRange = P.counterAlloc.filter(a=>wfCounterCap(wfCanonRange(a.range))==null).map(a=>a.range||'(kosong)');
+  if(badRange.length) showToast('Rentang counter tidak valid (contoh benar: A1-A12 atau D18): '+badRange.join(', '), 'red');
+  P.fns.forEach(f=>{
+    const on=$('wf-fn-'+f.id+'-on'); if(on) f.on = on.checked;
+    f.start = num('wf-fn-'+f.id+'-start', f.start); f.end = num('wf-fn-'+f.id+'-end', f.end);
+    f.rate = Math.max(0.0001,num('wf-fn-'+f.id+'-rate', f.rate)); f.minPer = Math.max(0,num('wf-fn-'+f.id+'-min', f.minPer));
+    const md=$('wf-fn-'+f.id+'-mode'); if(md && (md.value==='pax'||md.value==='flight')) f.mode = md.value;
+  });
+  let bad=false;
+  P.shifts.forEach((s,i)=>{ const nm=($('wf-sh-'+i+'-name')||{}).value; if(nm&&nm.trim()) s.name=nm.trim();
+    const a=num('wf-sh-'+i+'-from',s.from), b=num('wf-sh-'+i+'-to',s.to);
+    if(a<0||a>24||b<0||b>24||a===b) bad=true; else { s.from=Math.round(a); s.to=Math.round(b); } });
+  if(bad) showToast('Jam shift harus 0–24 dan mulai ≠ selesai; shift yang tidak valid tidak diubah.', 'red');
+  fbPushWorkforceParams();
+  if(WF.rows.length){ wfBuild(); wfCompute(); }
+  wfRender();
+  showToast('✅ Parameter diterapkan', 'green');
+}
+function wfResetParams(){
+  if(!confirm('Kembalikan semua parameter Workforce ke nilai default?')) return;
+  WF.params = wfDefaultParams(); fbPushWorkforceParams();
+  if(WF.rows.length){ wfBuild(); wfCompute(); }
+  wfRender(); showToast('Parameter dikembalikan ke default', 'teal');
+}
+
+// ── Ekspor Excel ───────────────────────────────────────────────────
+function wfExport(){
+  const R = WF.res; if(!R || typeof XLSX==='undefined'){ showToast('Tidak ada hasil untuk diekspor', 'red'); return; }
+  const P = wfParams(), wb = XLSX.utils.book_new();
+  const sum = [['Workforce Intelligence — kebutuhan personel dari jadwal penerbangan'],['File', WF.fileName],['Tanggal jadwal', WF.date||'-'],
+    ['Catatan','Parameter default adalah asumsi ilustrasi; penumpang = estimasi kursi × load factor'],[],
+    ['Fungsi','Dasar hitung','Penerbangan','Puncak (orang)','Jam puncak','Jam-orang', ...R.shifts.map(s=>`${s.sh.name} ${s.sh.from}-${s.sh.to}`)]];
+  R.fns.forEach((r,ix)=> sum.push([r.fn.label, wfBasisText(r.fn), r.nEvents, r.peak, r.peak?wfSlotRange(r.peakSlot):'-', +r.hours.toFixed(1), ...R.shifts.map(s=>s.per[ix])]));
+  sum.push(['Total (puncak bersamaan)','',R.fns.reduce((a,r)=>a+r.nEvents,0),R.totalPeak,R.totalPeak?wfSlotRange(R.totalPeakSlot):'-',+R.totalHours.toFixed(1), ...R.shifts.map(s=>s.tot)]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), 'Ringkasan');
+  const hr = [['Jam','Kedatangan','Keberangkatan', ...R.fns.map(r=>r.fn.label+' (puncak dlm jam)'),'Total (puncak dlm jam)']];
+  for(let h=0;h<24;h++) hr.push([String(h).padStart(2,'0')+':00', R.arrH[h], R.depH[h], ...R.fns.map(r=>r.hourly[h]), Math.max(...[0,1,2,3].map(k=>R.total[h*4+k]))]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hr), 'Per Jam');
+  const pt = [['Fungsi','Titik layanan','Penerbangan','Puncak dipakai (orang)','Jam puncak','Kebutuhan tanpa batas counter','Counter tersedia']];
+  R.fns.forEach(r=>r.points.forEach(p=>pt.push([r.fn.label, p.key==='(pool)'?'Seluruh apron (digabung)':p.key, p.n, p.peak, p.peak?wfSlotRange(p.peakSlot):'-', p.need, p.cap==null?'-':p.cap])));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(pt), 'Titik Layanan');
+  const fl = [['No baris','Maskapai','Penerbangan','Jenis','Jam','Bandara lawan','DOM/INT','Tipe','Kursi','Sumber kursi','Estimasi pax','Stand','Gate','Baggage','Check-in (dipakai)','Check-in di jadwal','Sumber counter']];
+  WF.flights.slice().sort((a,b)=>a.t-b.t).forEach(e=>fl.push([e.row,e.airline,e.flt,e.type, (e.t>=1440?'D+1 ':'')+wfHM(Math.floor((e.t%1440)/WF_SLOT)).slice(0,3)+String(e.t%60).padStart(2,'0'), e.place, e.isInt?'INT':'DOM', e.ac, e.seats, e.seatSrc, e.pax, e.stand, e.gate, e.bag, e.chk, e.chkSheet, e.chkSrc]));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(fl), 'Pergerakan');
+  XLSX.writeFile(wb, 'ARUNIKA_Workforce_'+(WF.date||'jadwal')+'.xlsx');
+}
 
 
 // ═══════════════════════════════════════════════════════════════════
@@ -4589,6 +5390,8 @@ function exec(){
     } else {
       // Tidak ada data → chart kosong dengan pesan
       if(charts.paxMain){try{charts.paxMain.destroy();}catch(e){}delete charts.paxMain;}
+    // Kanvas hanya ada bila ada data upload; saat kosong halaman sudah menampilkan pesannya sendiri
+    if($('c-pax-main'))
     charts.paxMain=new Chart($('c-pax-main'),{type:'bar',
         data:{labels:[2023,2024,2025],datasets:[
           {data:[0,0,0],backgroundColor:'rgba(255,255,255,.04)',borderRadius:4}
@@ -4641,6 +5444,8 @@ function exec(){
       ? (arrArr.filter(v=>v>0).reduce((a,b)=>a+b,0)/arrArr.filter(v=>v>0).length).toFixed(1) : '0';
 
     if(charts.otpExec){try{charts.otpExec.destroy();}catch(e){}delete charts.otpExec;}
+    // Kanvas OTP hanya ada bila data OTP sudah diunggah; tanpa pengecekan ini Chart.js error saat data kosong
+    if($('c-otp-exec'))
       charts.otpExec = new Chart($('c-otp-exec'),{
       type:'bar',
       data:{labels:M, datasets:[
@@ -4677,7 +5482,7 @@ function exec(){
               callback:function(v){return v+'%';}}}
         }
       }
-    })
+    });
 
     // ── LF Chart ─────────────────────────────────────────────────
     // Tentukan tahun LF yang ditampilkan
