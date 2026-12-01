@@ -602,7 +602,7 @@ function doLogin(){
       .then(()=>{
         FB_ONLINE = true;
         updateFbChip('ok');
-        return syncFromFirebase();
+        return syncFromFirebase().then(afterCloudSync);
       })
       .catch(e=>{
         console.warn('[FB] sign-in gagal, mode offline:', e);
@@ -662,6 +662,7 @@ function doLogout(){
 // Sync dari Firebase → overwrite localStorage jika cloud lebih baru
 async function syncFromFirebase(){
   updateFbChip('sync');
+  let changed = false;   // true bila data cloud menimpa localStorage
   try {
     // a. DB historis
     const fbDb = await fbLoad(FB_DOC.db());
@@ -672,6 +673,7 @@ async function syncFromFirebase(){
         delete payload._ts;
         localStorage.setItem('siprau_db', JSON.stringify(payload));
         localStorage.setItem('siprau_db_ts', String(fbDb._ts));
+        changed = true;
       }
     }
     // b. Targets
@@ -725,6 +727,17 @@ async function syncFromFirebase(){
     console.warn('[FB] syncFromFirebase error:', e);
     updateFbChip('off');
   }
+  return changed;
+}
+
+// Dipanggil setelah sync cloud: data yang baru ditulis ke localStorage harus dibaca ke memori,
+// kalau tidak aplikasi tetap memakai data lama sampai halaman dimuat ulang.
+function afterCloudSync(changed){
+  if(typeof DB==='undefined') return;
+  DB.load();
+  STATE.isImported = DB.hasData;
+  if(typeof updateTopBar==='function') updateTopBar();
+  if(changed && typeof go==='function') go(STATE.currentPage || 'exec');
 }
 
 // Sync ke Firebase — dipanggil setiap kali ada perubahan data
@@ -822,13 +835,7 @@ window.addEventListener('load', ()=>{
         .then(()=>{
           FB_ONLINE = true;
           updateFbChip('ok');
-          syncFromFirebase().then(()=>{
-            if(typeof DB !== 'undefined'){
-              DB.load();
-              if(typeof STATE !== 'undefined') STATE.isImported = DB.hasData;
-              if(typeof updateTopBar === 'function') updateTopBar();
-            }
-          });
+          syncFromFirebase().then(afterCloudSync);
         })
         .catch(e=>{ console.warn('[FB] reconnect gagal:', e); updateFbChip('off'); });
     } else {
@@ -1301,6 +1308,66 @@ const DB = {
     return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
   },
 
+  // ── Data turunan HIST yang diisi saat impor ──────────────────────────────
+  // Sebelumnya HANYA data bulanan total (HIST.pax/ac/cargo) yang disimpan. Total tahunan
+  // (HIST.paxAnnual dst), split Dom/Int, dan nilai aktual mentah TIDAK ikut tersimpan,
+  // sehingga setelah aplikasi ditutup-dibuka kembali nilainya kembali ke ANGKA DEMO bawaan
+  // HIST (mis. 2026 = 716 juta) dan bercampur dengan data upload → proyeksi tahunan salah.
+  _HIST_KEYS: ['pax','ac','cargo','paxDom','paxInt','acDom','acInt','cargoDom','cargoInt',
+               'paxActual','paxActualDom','paxActualInt','otp','lf','otpDep','otpArr','lfDom','lfInt',
+               'paxAnnual','paxAnnualDom','paxAnnualInt','acAnnual','acAnnualDom','acAnnualInt',
+               'cargoAnnual','cargoAnnualDom','cargoAnnualInt','fin'],
+  _restored: {},
+  // Hanya tahun yang benar-benar diunggah (DB.years + tahun parsial), bukan tahun demo.
+  _packHist(){
+    const yrs = new Set([...(this.years||[]), ...Object.keys(HIST.partial||{}).map(Number)]);
+    const out = {};
+    this._HIST_KEYS.forEach(k=>{
+      const src = HIST[k]; if(!src || typeof src!=='object') return;
+      yrs.forEach(y=>{ if(src[y]!==undefined && src[y]!==null) (out[k] = out[k] || {})[y] = src[y]; });
+    });
+    return out;
+  },
+  _unpackHist(o){
+    this._restored = {};
+    if(!o || !o.histX || typeof o.histX!=='object') return;
+    Object.entries(o.histX).forEach(([k,byYr])=>{
+      if(!HIST[k] || typeof HIST[k]!=='object') HIST[k] = {};
+      this._restored[k] = {};
+      Object.entries(byYr||{}).forEach(([y,v])=>{ HIST[k][+y] = v; this._restored[k][+y] = true; });
+    });
+  },
+  // Rekonstruksi untuk data yang tersimpan SEBELUM perbaikan ini (tidak punya histX), agar tidak
+  // perlu upload ulang: total tahunan = jumlah 12 bulan HIST yang tersimpan; split Dom/Int
+  // dihitung dari proporsi aktual DB (pendekatan; upload ulang sekali untuk nilai persis per bulan).
+  _repairHist(){
+    const R = (k,y)=> !!(this._restored[k] && this._restored[k][y]);
+    const sum = a => Array.isArray(a) ? a.reduce((t,v)=>t+(+v||0),0) : 0;
+    const specs = [
+      {m:'pax',   ann:'paxAnnual',   annD:'paxAnnualDom',   annI:'paxAnnualInt',   monD:'paxDom',   monI:'paxInt',   div:1e6, rnd:v=>+(+v).toFixed(6)},
+      {m:'ac',    ann:'acAnnual',    annD:'acAnnualDom',    annI:'acAnnualInt',    monD:'acDom',    monI:'acInt',    div:1,   rnd:v=>Math.round(v)},
+      {m:'cargo', ann:'cargoAnnual', annD:'cargoAnnualDom', annI:'cargoAnnualInt', monD:'cargoDom', monI:'cargoInt', div:1,   rnd:v=>Math.round(v)},
+    ];
+    (this.years||[]).forEach(y=>{
+      specs.forEach(s=>{
+        const d = this[s.m] && this[s.m][y];
+        if(!d || !(d.total>0) || R(s.ann,y)) return;
+        const monthly = HIST[s.m] && HIST[s.m][y];
+        let annual = sum(monthly);
+        if(!(annual>0)) annual = d.total/s.div;
+        HIST[s.ann][y] = s.rnd(annual);
+        const denom = (d.dom||0)+(d.intl||0);
+        if(!(denom>0)) return;
+        const pd = (d.dom||0)/denom, pi = (d.intl||0)/denom;
+        if(Array.isArray(monthly) && monthly.length===12){
+          if(!R(s.monD,y)) HIST[s.monD][y] = monthly.map(v=>s.rnd(v*pd));
+          if(!R(s.monI,y)) HIST[s.monI][y] = monthly.map(v=>s.rnd(v*pi));
+        }
+        if(!R(s.annD,y)) HIST[s.annD][y] = Array.isArray(HIST[s.monD][y]) ? s.rnd(sum(HIST[s.monD][y])) : s.rnd(annual*pd);
+        if(!R(s.annI,y)) HIST[s.annI][y] = Array.isArray(HIST[s.monI][y]) ? s.rnd(sum(HIST[s.monI][y])) : s.rnd(annual*pi);
+      });
+    });
+  },
   // Simpan ke localStorage
   save(){
     try{
@@ -1314,6 +1381,7 @@ const DB = {
         histAc:   Object.fromEntries(Object.entries(HIST.ac).filter(([,v])=>Array.isArray(v)&&v.some(x=>x>0))),
         histCargo:Object.fromEntries(Object.entries(HIST.cargo).filter(([,v])=>Array.isArray(v)&&v.some(x=>x>0))),
         histPartial: HIST.partial || {},
+        histX: this._packHist(),   // total tahunan, split Dom/Int, aktual mentah, OTP/LF bulanan
       });
       localStorage.setItem('siprau_db', data);
       // ── Firebase push (non-blocking) ──
@@ -1347,6 +1415,8 @@ const DB = {
       if(o.histAc)    Object.entries(o.histAc).forEach(([y,v])=>{ HIST.ac[+y]=v; });
       if(o.histCargo) Object.entries(o.histCargo).forEach(([y,v])=>{ HIST.cargo[+y]=v; });
       if(o.histPartial) HIST.partial = Object.fromEntries(Object.entries(o.histPartial).map(([k,v])=>[+k,v]));
+      this._unpackHist(o);   // pulihkan total tahunan & turunan impor (jika tersimpan)
+      this._repairHist();    // rekonstruksi untuk data lama yang belum menyimpannya
     }catch(e){
       // Jika parse gagal, reset bersih
       this.years=[];this.pax={};this.ac={};this.cargo={};
@@ -2684,8 +2754,13 @@ function buildFcEverything(){
           fullEstPartial: fullEst,
         };
 
-        const growthVsPrev = prevVal > 0
-          ? (((fullEst - prevVal) / prevVal) * 100).toFixed(1) : '—';
+        // Basis growth = nilai tahun sebelumnya (mis. 2025). Sebelumnya dibandingkan dengan prevVal
+        // yang baru saja disamakan dengan fullEst di atas, sehingga selalu +0.0%.
+        const prevYrVal = yrs.includes(partialYrAnn)
+          ? (data.length>=2 ? data[data.length-2] : 0)   // partial ikut di seri → tahun sebelumnya
+          : (data[data.length-1] || 0);                    // partial dikeluarkan dari rentang → tahun terakhir
+        const growthVsPrev = prevYrVal > 0
+          ? (((fullEst - prevYrVal) / prevYrVal) * 100).toFixed(1) : '—';
         partialRow = `
           <tr style="background:rgba(245,158,11,.06);border-bottom:2px solid rgba(245,158,11,.3)">
             <td class="td-b" style="font-size:13px;color:var(--amber2)">
